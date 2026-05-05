@@ -44,11 +44,6 @@ class DateTimeRepoTest {
     }
 
     @Test
-    fun test_getMonth() {
-        Assert.assertEquals(dtRepo.getMonth(epochDay), Month.MAY.ordinal)
-    }
-
-    @Test
     fun test_toDateString() {
         mapOf(
             Pair(ViewMode.Day, "05-May-2026"),

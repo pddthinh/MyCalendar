@@ -12,8 +12,6 @@ class DateTimeRepo {
 
     val todayFromEpoch: Long = LocalDate.now().toEpochDay()
 
-    fun getMonth(from: Long? = null) = toLocalDate(from).month.ordinal
-
     fun toDateString(date: Long, mode: ViewMode): String =
         toLocalDate(date).format(mode.toDateTimeFormatter())
 
@@ -49,6 +47,8 @@ class DateTimeRepo {
 
         return days
     }
+    fun nextMonth(inDate: Long) = toLocalDate(inDate).plusMonths(1).toEpochDay()
+    fun prevMonth(inDate: Long) = toLocalDate(inDate).minusMonths(1).toEpochDay()
 
     private fun toLocalDate(from: Long?) = LocalDate.ofEpochDay(from ?: todayFromEpoch)
 }
